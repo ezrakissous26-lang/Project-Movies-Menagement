@@ -29,3 +29,12 @@ def create_movie(data: dict = Body(...)):
             raise HTTPException(status_code=400, detail="id already inside")
     movies.append(data)
     return {"message": "new movie added successfully"}
+
+
+@router.delete('/movies/{movie_id}')
+def delete_by_id(movie_id: int):
+    for item in movies:
+        if item["id"] == movie_id:
+            movies.remove(item)
+            return {"message": "deleted successfully"}
+    raise HTTPException(status_code=404, detail="id not found")
