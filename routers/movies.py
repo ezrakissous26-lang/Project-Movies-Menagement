@@ -58,3 +58,14 @@ def get_by_genre(genre: str):
     if len(list_by_genre) == 0:
         raise HTTPException(status_code=404, detail="genre not found")
     return {"message": f"movie by {genre}: {list_by_genre}"}
+
+
+@router.get('/movies/search/year')
+def get_by_year(year: int):
+    list_by_year = []
+    for item in movies:
+        if year == item["year"]:
+            list_by_year.append(item)
+    if len(list_by_year) == 0:
+        raise HTTPException(status_code=404, detail="year not found")
+    return {"message": f"movie in {year}: {list_by_year}"}
