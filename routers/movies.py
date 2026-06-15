@@ -14,6 +14,12 @@ def get_all_movies():
     return {"list movies": movies}
 
 
+@router.get('/movies/count')
+def total_movies():
+    total = len(movies)
+    return {"count": total}
+
+
 @router.get('/movies/{movie_id}')
 def get_movie_by_id(movie_id: int):
     for item in movies:
