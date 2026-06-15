@@ -38,3 +38,12 @@ def delete_by_id(movie_id: int):
             movies.remove(item)
             return {"message": "deleted successfully"}
     raise HTTPException(status_code=404, detail="id not found")
+
+
+@router.put('/movies/{movie_id}')
+def update_movie(movie_id: int, data: dict = Body(...)):
+    for item in movies:
+        if item["id"] == movie_id:
+            item.update(data)
+            return {"message": f"successfully updated wit {data}"}
+    raise HTTPException(status_code=404, detail="id not found")
