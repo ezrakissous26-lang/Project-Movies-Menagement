@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Body
 from data import movies
 
 router = APIRouter()
@@ -20,3 +20,12 @@ def get_movie_by_id(movie_id: int):
         if item["id"] == movie_id:
             return {f"movie {movie_id}": item}
     raise HTTPException(status_code=404, detail="movie not found")
+
+
+@router.post('/movies')
+def create_movie(data: dict = Body(...)):
+    for item in movies:
+        if item["id"] == data["id"]:
+            raise HTTPException(status_code=400, detail="id already inside")
+    movies.append(data)
+    return {"message": "new movie added successfully"}
