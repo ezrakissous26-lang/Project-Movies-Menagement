@@ -75,3 +75,9 @@ def get_by_year(year: int):
     if len(list_by_year) == 0:
         raise HTTPException(status_code=404, detail="year not found")
     return {"message": f"movie in {year}: {list_by_year}"}
+
+
+@router.delete('/movies')
+def delete_all():
+    movies.clear()
+    return {"message": "all movies deleted"}
