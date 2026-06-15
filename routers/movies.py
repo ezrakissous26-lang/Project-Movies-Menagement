@@ -47,3 +47,14 @@ def update_movie(movie_id: int, data: dict = Body(...)):
             item.update(data)
             return {"message": f"successfully updated wit {data}"}
     raise HTTPException(status_code=404, detail="id not found")
+
+
+@router.get('/movies/search/genre')
+def get_by_genre(genre: str):
+    list_by_genre = []
+    for item in movies:
+        if genre == item["genre"]:
+            list_by_genre.append(item)
+    if len(list_by_genre) == 0:
+        raise HTTPException(status_code=404, detail="genre not found")
+    return {"message": f"movie by {genre}: {list_by_genre}"}
