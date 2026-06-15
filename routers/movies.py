@@ -20,6 +20,28 @@ def total_movies():
     return {"count": total}
 
 
+@router.get('/movies/search/genre')
+def get_by_genre(genre: str):
+    list_by_genre = []
+    for item in movies:
+        if genre == item["genre"]:
+            list_by_genre.append(item)
+    if len(list_by_genre) == 0:
+        raise HTTPException(status_code=404, detail="genre not found")
+    return {"message": f"movie by {genre}: {list_by_genre}"}
+
+
+@router.get('/movies/search/year')
+def get_by_year(year: int):
+    list_by_year = []
+    for item in movies:
+        if year == item["year"]:
+            list_by_year.append(item)
+    if len(list_by_year) == 0:
+        raise HTTPException(status_code=404, detail="year not found")
+    return {"message": f"movie in {year}: {list_by_year}"}
+
+
 @router.get('/movies/{movie_id}')
 def get_movie_by_id(movie_id: int):
     for item in movies:
@@ -53,28 +75,6 @@ def update_movie(movie_id: int, data: dict = Body(...)):
             item.update(data)
             return {"message": f"successfully updated wit {data}"}
     raise HTTPException(status_code=404, detail="id not found")
-
-
-@router.get('/movies/search/genre')
-def get_by_genre(genre: str):
-    list_by_genre = []
-    for item in movies:
-        if genre == item["genre"]:
-            list_by_genre.append(item)
-    if len(list_by_genre) == 0:
-        raise HTTPException(status_code=404, detail="genre not found")
-    return {"message": f"movie by {genre}: {list_by_genre}"}
-
-
-@router.get('/movies/search/year')
-def get_by_year(year: int):
-    list_by_year = []
-    for item in movies:
-        if year == item["year"]:
-            list_by_year.append(item)
-    if len(list_by_year) == 0:
-        raise HTTPException(status_code=404, detail="year not found")
-    return {"message": f"movie in {year}: {list_by_year}"}
 
 
 @router.delete('/movies')
